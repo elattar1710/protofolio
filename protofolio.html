@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habiba Adel Elattar | QA Engineer Portfolio</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-color: #818cf8;
+            --accent-gradient: linear-gradient(90deg, #6366f1, #a855f7);
+            --border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--text-main);
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Profile Header */
+        header {
+            text-align: center;
+            padding: 50px 30px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin: 12px 0 25px 0;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .contact-info a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .contact-info a:hover {
+            background: var(--accent-gradient);
+            transform: translateY(-3px);
+            border-color: transparent;
+        }
+
+        /* Sections */
+        section {
+            margin-bottom: 40px;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        section h2 {
+            font-size: 1.8rem;
+            color: var(--accent-color);
+            margin-top: 0;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        p.summary-text {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* Skills Layout */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .skill-category {
+            background: rgba(15, 23, 42, 0.4);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+        }
+
+        .skill-category h3 {
+            font-size: 1.15rem;
+            color: var(--text-main);
+            margin-top: 0;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 10px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background: rgba(129, 140, 248, 0.1);
+            color: var(--accent-color);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid rgba(129, 140, 248, 0.15);
+        }
+
+        /* Projects Cards */
+        .projects-list {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .project-card {
+            background: rgba(15, 23, 42, 0.3);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(99, 102, 241, 0.1);
+            border-color: rgba(129, 140, 248, 0.3);
+        }
+
+        .project-card h3 {
+            margin: 0 0 8px 0;
+            font-size: 1.4rem;
+            color: var(--text-main);
+        }
+
+        .project-tools {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .tool-badge {
+            font-size: 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .project-card p {
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .project-card ul {
+            padding-left: 20px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .project-card li {
+            margin-bottom: 8px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-gradient);
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Education & Experience */
+        .edu-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .edu-item {
+            position: relative;
+            padding-left: 25px;
+            border-left: 2px solid var(--border-color);
+        }
+
+        .edu-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            box-shadow: 0 0 10px var(--accent-color);
+        }
+
+        .edu-item h3 {
+            margin: 0 0 5px 0;
+            font-size: 1.25rem;
+        }
+
+        .edu-item p {
+            margin: 0;
+            color: var(--text-muted);
+        }
+
+        .edu-meta {
+            color: var(--accent-color) !important;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-top: 4px !important;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0 20px 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2rem; }
+            section { padding: 25px; }
+            .contact-info { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Habiba Adel Elattar</h1>
+            <p>Software Quality Assurance (QA) Engineer</p>
+            <div class="contact-info">
+                <a href="mailto:elattarhabiba948@gmail.com">📧 elattarhabiba948@gmail.com</a>
+                <a href="tel:+201229687101">📞 +20 12 29687101</a>
+                <a href="https://www.linkedin.com/in/habiba-elattar-037b01385" target="_blank">🔗 LinkedIn Profile</a>
+            </div>
+        </header>
+
+        <section id="about">
+            <h2>📌 Professional Summary</h2>
+            <p class="summary-text">Detail-oriented Electronics and Communications Engineering student with strong knowledge of programming and software testing fundamentals. Skilled in Java and C++ with hands-on experience through academic assignments and technical projects. Passionate about software quality assurance, debugging, and learning modern testing tools and methodologies. Trained through the Digital Egypt Pioneers Initiative (DEPI) in manual, automation, and API testing.</p>
+        </section>
+
+        <section id="skills">
+            <h2>🛠 Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Testing & QA</h3>
+                    <div class="skill-tags">
+                        <span class="tag">Manual Testing</span>
+                        <span class="tag">Test Automation</span>
+                        <span class="tag">API Testing</span>
+                        <span class="tag">Database Testing</span>
+                        <span class="tag">Bug Reporting</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Programming</h3>
+                    <div class="skill-tags">
+                        <span class="tag">C++</span>
+                        <span class="tag">Java</span>
+                        <span class="tag">OOP</span>
+                        <span class="tag">Data Structures</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Tools & Hardware</h3>
+                    <div class="skill-tags">
+                        <span class="tag">SQL</span>
+                        <span class="tag">Postman</span>
+                        <span class="tag">Arduino</span>
+                        <span class="tag">Sensors & Servos</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>📁 Featured Projects</h2>
+            <div class="projects-list">
+
+                <div class="project-card">
+                    <h3>🏦 Comprehensive Manual Testing for ParaBank Application</h3>
+                    <div class="project-tools">
+                        <span class="tool-badge">Google Sheets</span>
+                        <span class="tool-badge">Excel</span>
+                        <span class="tool-badge">Functional Testing</span>
+                    </div>
+                    <p>Performed end-to-end manual testing on ParaBank, a mock online banking application, to validate core banking features including user authentication, account creation, fund transfers, and transaction history.</p>
+                    <ul>
+                        <li>Analyzed system requirements and drafted detailed Test Cases covering positive, negative, and edge-case scenarios.</li>
+                        <li>Executed functional, UI, and regression testing across multiple modules.</li>
+                        <li>Discovered and documented critical bugs, creating professional bug reports with clear steps to reproduce and severity levels.</li>
+                    </ul>
+                    <a href="#" class="btn" target="_blank">View Test Artifacts 🔗</a>
+                </div>
+
+                <div class="project-card">
+                    <h3>📊 Functional & UI Testing for Guru99 Bank Project</h3>
+                    <div class="project-tools">
+                        <span class="tool-badge">Google Sheets</span>
+                        <span class="tool-badge">Excel</span>
+                        <span class="tool-badge">UI/UX Testing</span>
+                    </div>
+                    <p>Conducted rigorous functional testing on the Guru99 Bank demo website, simulating real-world banking manager and customer workflows.</p>
+                    <ul>
+                        <li>Designed structured Test Cases for the Manager and Customer Dashboards.</li>
+                        <li>Applied test design techniques such as Boundary Value Analysis (BVA) for validating input fields.</li>
+                        <li>Performed exploratory testing to identify unhandled exceptions and UI alignment issues.</li>
+                    </ul>
+                    <a href="#" class="btn" target="_blank">View Test Artifacts 🔗</a>
+                </div>
+
+                <div class="project-card">
+                    <h3>🚗 Smart Car Parking System (Hardware & Logic Validation)</h3>
+                    <div class="project-tools">
+                        <span class="tool-badge">Arduino</span>
+                        <span class="tool-badge">Sensors</span>
+                        <span class="tool-badge">Embedded Systems</span>
+                    </div>
+                    <p>Designed and implemented an automated parking system using Arduino to manage vehicle entry and exit efficiently.</p>
+                    <ul>
+                        <li>Integrated ultrasonic sensors to detect available parking slots in real-time and displayed availability via LCD.</li>
+                        <li>Controlled gate automation using servo motors.</li>
+                        <li>Performed system and integration testing to ensure hardware sensors and software logic worked seamlessly together.</li>
+                    </ul>
+                    <a href="#" class="btn" target="_blank">View Code & Design 🔗</a>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="education">
+            <h2>🎓 Education & Training</h2>
+            <div class="edu-timeline">
+                <div class="edu-item">
+                    <h3>Benha University, Egypt</h3>
+                    <p>Bachelor of Engineering in Electronics and Communication Engineering</p>
+                    <p class="edu-meta">Timeline: Aug 2025 - 2029 | Current GPA: 3.4</p>
+                </div>
+                <div class="edu-item">
+                    <h3>Digital Egypt Pioneers Initiative (DEPI)</h3>
+                    <p>Software Testing Trainee</p>
+                    <p class="edu-meta">Year: 2025 | Covered Manual, Automation, and API Testing</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Habiba Adel Elattar. Built with passion.</p>
+        </footer>
+    </div>
+
+</body>
+</html>
